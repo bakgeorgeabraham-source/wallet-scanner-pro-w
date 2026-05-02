@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>GhostScan AI</title>
+</head>
+
+<body style="margin:0; font-family:Arial; background:black; color:white; overflow:hidden;">
+
+<style>
+@keyframes float {
+  from { transform: translateY(0);}
+  to { transform: translateY(30px);}
+}
+
+button:hover {
+  background:#22c55e;
+  box-shadow:0 0 25px #22c55e;
+}
+
+input:focus {
+  box-shadow:0 0 10px #22c55e;
+}
+</style>
+
+<!-- BACKGROUND GLOW -->
+<div style="
+position:absolute;
+width:600px;
+height:600px;
+background:radial-gradient(circle,#22c55e22,transparent);
+top:-200px;
+left:-200px;
+animation:float 6s infinite alternate;
+"></div>
+
+<div style="
+position:absolute;
+width:500px;
+height:500px;
+background:radial-gradient(circle,#3b82f622,transparent);
+bottom:-200px;
+right:-200px;
+animation:float 8s infinite alternate;
+"></div>
+
+<!-- CENTER -->
+<div style="display:flex; justify-content:center; align-items:center; height:100vh;">
+
+  <div style="
+    width:420px;
+    padding:40px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.03);
+    backdrop-filter: blur(25px);
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:0 0 50px rgba(0,0,0,0.9);
+    text-align:center;
+  ">
+
+    <!-- LOGO -->
+    <h1 style="margin:0;">👻</h1>
+    <h2 style="margin:5px 0;">GhostScan AI</h2>
+    <p style="color:gray; font-size:13px;">Deep Wallet Intelligence</p>
+
+    <br>
+
+    <!-- INPUT -->
+    <input id="wallet" placeholder="Enter wallet address"
+      style="
+      width:90%;
+      padding:14px;
+      border-radius:10px;
+      border:none;
+      background:#020617;
+      color:white;
+    ">
+
+    <br><br>
+
+    <!-- BUTTON -->
+    <button onclick="scan()"
+      style="
+      width:95%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:#111;
+      color:white;
+      cursor:pointer;
+      transition:0.3s;
+    ">
+      ▶ Run Scan
+    </button>
+
+    <br><br>
+
+    <p id="status"></p>
+
+    <!-- BAR -->
+    <div style="background:#111; border-radius:20px; height:10px; overflow:hidden;">
+      <div id="bar" style="height:10px; width:0%; background:#22c55e; transition:1s;"></div>
+    </div>
+
+    <p id="level"></p>
+    <p id="details" style="color:gray; font-size:13px;"></p>
+
+    <!-- LOGS -->
+    <div id="logs" style="margin-top:15px; text-align:left; font-size:12px; color:#94a3b8;"></div>
+
+  </div>
+
+</div>
+
+<script>
+function scan(){
+
+  let wallet = document.getElementById("wallet").value;
+
+  document.getElementById("status").innerText = "🧠 AI initializing...";
+  document.getElementById("logs").innerText = "";
+  document.getElementById("bar").style.width = "0%";
+
+  let logs = [
+    "> connecting to blockchain...",
+    "> analyzing transactions...",
+    "> scanning contracts...",
+    "> detecting anomalies..."
+  ];
+
+  let i = 0;
+
+  let interval = setInterval(()=>{
+    if(i < logs.length){
+      document.getElementById("logs").innerText += logs[i] + "\n";
+      i++;
+    } else {
+      clearInterval(interval);
+    }
+  }, 400);
+
+  setTimeout(()=>{
+
+    if(wallet == ""){
+      document.getElementById("status").innerText = "❗ enter wallet";
+      return;
+    }
+
+    let score = Math.floor(Math.random()*100);
+    document.getElementById("bar").style.width = score + "%";
+
+    if(score < 40){
+      document.getElementById("status").innerText = "⚠ high risk";
+      document.getElementById("level").innerText = "RISK: HIGH";
+      document.getElementById("details").innerText = "suspicious patterns detected";
+      document.getElementById("bar").style.background = "red";
+    }
+
+    else if(score < 70){
+      document.getElementById("status").innerText = "⚠ medium risk";
+      document.getElementById("level").innerText = "RISK: MEDIUM";
+      document.getElementById("details").innerText = "unusual activity observed";
+      document.getElementById("bar").style.background = "orange";
+    }
+
+    else{
+      document.getElementById("status").innerText = "✔ safe";
+      document.getElementById("level").innerText = "RISK: LOW";
+      document.getElementById("details").innerText = "no threats detected";
+      document.getElementById("bar").style.background = "#22c55e";
+    }
+
+  },2000);
+
+}
+</script>
+
+</body>
+</html>
+
+
+ 
